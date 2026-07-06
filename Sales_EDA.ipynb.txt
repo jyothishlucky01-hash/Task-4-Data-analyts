@@ -1,0 +1,40 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "83cae50b",
+   "metadata": {},
+   "source": [
+    "# Sales EDA"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "a3cd55ad",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import pandas as pd\n",
+    "import matplotlib.pyplot as plt\n",
+    "import seaborn as sns\n",
+    "df=pd.read_csv('sales_dataset.csv')\n",
+    "print(df.head())\n",
+    "print(df.describe())\n",
+    "print(df.isnull().sum())\n",
+    "sns.heatmap(df[['Sales','Profit','Quantity']].corr(),annot=True,cmap='coolwarm')\n",
+    "plt.show()\n",
+    "df.hist(figsize=(8,6))\n",
+    "plt.show()\n",
+    "for c in ['Sales','Profit','Quantity']:\n",
+    "    sns.boxplot(x=df[c]); plt.show()\n",
+    "sns.pairplot(df[['Sales','Profit','Quantity']]); plt.show()\n",
+    "print(df.groupby('Region')['Sales'].sum())\n",
+    "print(df.groupby('Category')['Profit'].mean())\n"
+   ]
+  }
+ ],
+ "metadata": {},
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
